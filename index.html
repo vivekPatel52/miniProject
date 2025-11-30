@@ -1,0 +1,2193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sorting Algorithms – Mini Project</title>
+  <style>
+    /* Basic reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #e8ecff;  /* light background */
+      color: #222;
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    body.dark {
+      background-color: #020617;
+      color: #e5e7eb;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      padding: 24px 16px 16px;
+      background: linear-gradient(135deg, #6366f1, #a855f7);
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+    }
+
+    header h1 {
+      font-size: 26px;
+      margin-bottom: 6px;
+      letter-spacing: 0.03em;
+    }
+
+    header p {
+      font-size: 13px;
+      opacity: 0.95;
+    }
+
+    /* Navigation */
+    nav {
+      margin-top: 12px;
+    }
+
+    nav a {
+      display: inline-block;
+      margin: 4px;
+      padding: 7px 14px;
+      font-size: 12px;
+      text-decoration: none;
+      color: #111827;
+      background-color: #ffffff;
+      border: 1px solid #c7d2fe;
+      border-radius: 999px;
+      transition: background-color 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+
+    nav a:hover {
+      background-color: #e0e7ff;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.18);
+    }
+
+    body.dark nav a {
+      background-color: #111827;
+      border-color: #4b5563;
+      color: #e5e7eb;
+    }
+
+    body.dark nav a:hover {
+      background-color: #1f2937;
+    }
+
+    /* Theme toggle */
+    .mode-toggle {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .mode-toggle-label {
+      opacity: 0.9;
+    }
+
+    .theme-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.6);
+      background: rgba(15,23,42,0.2);
+      color: #f9fafb;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      backdrop-filter: blur(4px);
+      transition: background-color 0.2s, transform 0.15s, box-shadow 0.15s;
+    }
+
+    .theme-btn:hover {
+      background-color: rgba(15,23,42,0.4);
+      transform: translateY(-1px);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    }
+
+    /* Page layout */
+    main {
+      max-width: 900px;
+      margin: 22px auto 40px;
+      padding: 0 10px;
+    }
+
+    section {
+      background-color: #ffffff;
+      border: 1px solid #d4d4d8;
+      margin-bottom: 20px;
+      padding: 18px 18px 16px;
+      border-radius: 12px;
+      box-shadow: 0 8px 18px rgba(15,23,42,0.12);
+      border-left: 4px solid #6366f1;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    body.dark section {
+      background-color: #020617;
+      border-color: #4b5563;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.6);
+    }
+
+    section h2 {
+      font-size: 21px;
+      margin-bottom: 6px;
+      color: #111827;
+    }
+
+    body.dark section h2 {
+      color: #e5e7eb;
+    }
+
+    .info {
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .complexity {
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #374151;
+    }
+
+    body.dark .complexity {
+      color: #cbd5f5;
+    }
+
+    .example {
+      font-size: 13px;
+      margin-bottom: 8px;
+      color: #212121;
+    }
+
+    body.dark .example {
+      color: #e5e7eb;
+    }
+
+    video {
+      display: block;
+      margin-top: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background-color: #000;
+      max-width: 100%;
+      box-shadow: 0 6px 14px rgba(15,23,42,0.35);
+    }
+
+    /* Rotate only the Merge Sort video by 90° anticlockwise (if any video added later) */
+    #merge video {
+      transform: rotate(-90deg);
+    }
+
+    /* Subheadings + lists for theory/advantages */
+    .subheading {
+      font-size: 14px;
+      font-weight: bold;
+      margin-top: 6px;
+      margin-bottom: 4px;
+      color: #111827;
+    }
+
+    body.dark .subheading {
+      color: #e5e7eb;
+    }
+
+    .adv-list,
+    .disadv-list {
+      font-size: 13px;
+      margin-left: 18px;
+      margin-bottom: 6px;
+    }
+
+    .adv-list li,
+    .disadv-list li {
+      margin-bottom: 2px;
+    }
+
+    /* legend section */
+    #legend {
+      border-left-color: #f97316;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-color {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .legend-normal {
+      background-color: #6366f1;
+    }
+
+    .legend-active {
+      background-color: #f97316;
+    }
+
+    .legend-range {
+      background-color: #10b981;
+    }
+
+    body.dark .legend-color {
+      border-color: #4b5563;
+    }
+
+    /* Try-yourself + complexity chart sections override left border color */
+    #complexity-chart {
+      border-left-color: #10b981;
+    }
+
+    #try-yourself {
+      border-left-color: #a855f7;
+    }
+
+    #request-algo {
+      border-left-color: #f97316;
+    }
+
+    #try-yourself {
+      background-color: #ffffff;
+      border: 1px solid #d4d4d8;
+      padding: 18px;
+      border-radius: 12px;
+      box-shadow: 0 8px 18px rgba(15,23,42,0.12);
+      margin-bottom: 28px;
+    }
+
+    body.dark #try-yourself {
+      background-color: #020617;
+      border-color: #4b5563;
+    }
+
+    #try-yourself h2 {
+      font-size: 21px;
+      margin-bottom: 8px;
+      color: #111827;
+    }
+
+    body.dark #try-yourself h2 {
+      color: #e5e7eb;
+    }
+
+    /* New controls for Try Yourself */
+    .try-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+
+    .try-controls label {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .try-input,
+    .try-select {
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 13px;
+      min-width: 140px;
+      outline: none;
+    }
+
+    .try-input:focus,
+    .try-select:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 2px rgba(99,102,241,0.25);
+    }
+
+    body.dark .try-input,
+    body.dark .try-select {
+      background-color: #020617;
+      color: #e5e7eb;
+      border-color: #4b5563;
+    }
+
+    .try-play-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: none;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      background-color: #a855f7;
+      color: #fff;
+      box-shadow: 0 3px 8px rgba(15,23,42,0.25);
+      transition: transform 0.15s, box-shadow 0.15s, background-color 0.2s;
+      white-space: nowrap;
+    }
+
+    .try-play-btn:hover:not(:disabled) {
+      background-color: #9333ea;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(15,23,42,0.3);
+    }
+
+    .try-play-btn:disabled {
+      opacity: 0.6;
+      cursor: default;
+      box-shadow: none;
+    }
+
+    .try-note {
+      font-size: 12px;
+      color: #4b5563;
+      margin-top: 4px;
+    }
+
+    body.dark .try-note {
+      color: #cbd5f5;
+    }
+
+    #complexity-chart {
+      background-color: #ffffff;
+      border: 1px solid #d4d4d8;
+      padding: 18px;
+      border-radius: 12px;
+      box-shadow: 0 8px 18px rgba(15,23,42,0.12);
+      margin-bottom: 28px;
+    }
+
+    body.dark #complexity-chart {
+      background-color: #020617;
+      border-color: #4b5563;
+    }
+
+    #complexity-chart h2 {
+      font-size: 21px;
+      margin-bottom: 10px;
+    }
+
+    #complexity-chart table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    #complexity-chart th,
+    #complexity-chart td {
+      border: 1px solid #cbd5e1;
+      padding: 10px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    #complexity-chart th {
+      background-color: #e0f7e9;
+      font-weight: bold;
+    }
+
+    #complexity-chart tr:nth-child(even) {
+      background-color: #f8f8f8;
+    }
+
+    body.dark #complexity-chart th {
+      background-color: #064e3b;
+      border-color: #047857;
+      color: #e5e7eb;
+    }
+
+    body.dark #complexity-chart td {
+      border-color: #4b5563;
+    }
+
+    body.dark #complexity-chart tr:nth-child(even) {
+      background-color: #020617;
+    }
+
+    #complexity-chart .note {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #374151;
+    }
+
+    body.dark #complexity-chart .note {
+      color: #cbd5f5;
+    }
+
+    /* Global controls section */
+    #global-controls {
+      border-left-color: #6366f1;
+    }
+
+    .global-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+
+    .global-controls-row label {
+      font-weight: 600;
+    }
+
+    .global-input,
+    .global-slider {
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .global-slider {
+      padding: 0;
+    }
+
+    body.dark .global-input,
+    body.dark .global-slider {
+      background-color: #020617;
+      color: #e5e7eb;
+      border-color: #4b5563;
+    }
+
+    .global-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      background-color: #6366f1;
+      color: #fff;
+      box-shadow: 0 3px 8px rgba(15,23,42,0.25);
+      transition: transform 0.15s, box-shadow 0.15s, background-color 0.2s;
+      white-space: nowrap;
+    }
+
+    .global-btn.secondary {
+      background-color: #e5e7eb;
+      color: #111827;
+      box-shadow: none;
+      border: 1px solid #cbd5e1;
+    }
+
+    .global-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(15,23,42,0.3);
+    }
+
+    .global-btn.secondary:hover {
+      background-color: #d1d5db;
+    }
+
+    body.dark .global-btn.secondary {
+      background-color: #020617;
+      color: #e5e7eb;
+      border-color: #4b5563;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #000000;
+      color: #eee;
+      padding: 14px 10px 10px;
+      margin-top: 30px;
+    }
+
+    .footer-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .made {
+      font-size: 16px;
+      letter-spacing: 0.03em;
+    }
+
+    .coffee-footer {
+      text-decoration: none;
+      background-color: #ffdd00;
+      color: #111;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 14px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+      transition: background-color 0.25s, transform 0.15s;
+    }
+
+    .coffee-footer:hover {
+      background-color: #ffe866;
+      transform: translateY(-1px);
+    }
+
+    .contact-row {
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .contact-row a {
+      font-size: 13px;
+      color: #e5e7eb;
+      text-decoration: none;
+    }
+
+    .contact-row a:hover {
+      text-decoration: underline;
+    }
+
+    /* ===== Sorting Animation Styles ===== */
+
+    .sort-visual {
+      margin-top: 6px;
+      padding: 10px 10px 12px;
+      border-radius: 10px;
+      background-color: #f9fafb;
+      border: 1px solid #e5e7eb;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    body.dark .sort-visual {
+      background-color: #020617;
+      border-color: #4b5563;
+    }
+
+    .sort-visual-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sort-visual-text {
+      font-size: 13px;
+      color: #374151;
+    }
+
+    body.dark .sort-visual-text {
+      color: #e5e7eb;
+    }
+
+    .play-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      background-color: #6366f1;
+      color: #fff;
+      box-shadow: 0 3px 8px rgba(15,23,42,0.25);
+      transition: transform 0.15s, box-shadow 0.15s, background-color 0.2s;
+      white-space: nowrap;
+    }
+
+    .play-btn:hover:not(:disabled) {
+      background-color: #4f46e5;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(15,23,42,0.3);
+    }
+
+    .play-btn:disabled {
+      opacity: 0.6;
+      cursor: default;
+      box-shadow: none;
+    }
+
+    /* speed + pause controls */
+    .sort-controls {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+      font-size: 12px;
+    }
+
+    .sort-controls .speed-label {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 600;
+    }
+
+    .sort-controls .speed-select {
+      padding: 4px 6px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 12px;
+      outline: none;
+      min-width: 80px;
+    }
+
+    .sort-controls .speed-select:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 2px rgba(99,102,241,0.25);
+    }
+
+    body.dark .sort-controls .speed-select {
+      background-color: #020617;
+      color: #e5e7eb;
+      border-color: #4b5563;
+    }
+
+    .pause-btn,
+    .resume-btn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      background-color: #e5e7eb;
+      color: #111827;
+      transition: background-color 0.2s, transform 0.15s, box-shadow 0.15s;
+      white-space: nowrap;
+    }
+
+    .pause-btn:hover:not(:disabled),
+    .resume-btn:hover:not(:disabled) {
+      background-color: #d1d5db;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 6px rgba(15,23,42,0.25);
+    }
+
+    .pause-btn:disabled,
+    .resume-btn:disabled {
+      opacity: 0.5;
+      cursor: default;
+      box-shadow: none;
+    }
+
+    body.dark .pause-btn,
+    body.dark .resume-btn {
+      background-color: #020617;
+      color: #e5e7eb;
+      border: 1px solid #4b5563;
+    }
+
+    .bars {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+      margin-bottom: 18px; /* space before text */
+      height: 120px;
+    }
+
+    .bar {
+      flex: 1;
+      max-width: 40px;
+      background-color: #6366f1;
+      border-radius: 6px 6px 0 0;
+      position: relative;
+      transition: height 0.3s ease, background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    body.dark .bar {
+      background-color: #4f46e5;
+    }
+
+    .bar span {
+      position: absolute;
+      bottom: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 12px;
+      color: #111827;
+    }
+
+    body.dark .bar span {
+      color: #f9fafb;
+    }
+
+    .bar.active {
+      background-color: #f97316;
+      transform: translateY(-3px);
+    }
+
+    .bar.range {
+      box-shadow: 0 0 0 2px rgba(34,197,94,0.9);
+    }
+
+    .status-text {
+      margin-top: 2px;
+      font-size: 12px;
+      color: #4b5563;
+      text-align: center;
+      min-height: 16px;
+    }
+
+    body.dark .status-text {
+      color: #d1d5db;
+    }
+
+    .metrics-text {
+      margin-top: 4px;
+      font-size: 12px;
+      color: #6b7280;
+      text-align: center;
+      min-height: 16px;
+    }
+
+    body.dark .metrics-text {
+      color: #9ca3af;
+    }
+
+    #request-algo .request-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: none;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      background-color: #f97316;
+      color: #fff;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 8px;
+      box-shadow: 0 3px 8px rgba(15,23,42,0.25);
+      transition: transform 0.15s, box-shadow 0.15s, background-color 0.2s;
+    }
+
+    #request-algo .request-btn:hover {
+      background-color: #ea580c;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(15,23,42,0.3);
+    }
+    #feedback {
+  border-left-color: #0ea5e9; /* nice blue accent */
+}
+
+#feedback .feedback-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  background-color: #0ea5e9;
+  color: #fff;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 8px;
+  box-shadow: 0 3px 8px rgba(15,23,42,0.25);
+  transition: transform 0.15s, box-shadow 0.15s, background-color 0.2s;
+}
+
+#feedback .feedback-btn:hover {
+  background-color: #0284c7;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(15,23,42,0.3);
+}
+
+
+    @media (max-width: 500px) {
+      .bars {
+        gap: 6px;
+        height: 100px;
+      }
+      .bar span {
+        font-size: 11px;
+      }
+
+      .try-controls {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .try-input,
+      .try-select {
+        width: 100%;
+      }
+
+      .sort-controls {
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Sorting Algorithms – Visualizations</h1>
+  <p>Mini Project • Web Design Workshop</p>
+
+  <div class="header-bottom">
+    <nav>
+      <a href="#bubble">Bubble</a>
+      <a href="#selection">Selection</a>
+      <a href="#insertion">Insertion</a>
+      <a href="#merge">Merge</a>
+      <a href="#quick">Quick</a>
+      <a href="#complexity-chart">Complexity</a>
+      <a href="#try-yourself">Try Yourself</a>
+    </nav>
+  </div>
+
+  <div class="mode-toggle">
+    <span class="mode-toggle-label">Theme:</span>
+    <button id="theme-toggle" class="theme-btn">🌞 Light Mode</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- Legend section -->
+  <section id="legend">
+    <h2>Color Legend</h2>
+    <p class="info">Understanding the bar colors makes it easier to follow each algorithm.</p>
+    <div class="legend-row">
+      <div class="legend-item">
+        <span class="legend-color legend-normal"></span>
+        <span>Normal element</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-color legend-active"></span>
+        <span>Currently compared / key / pivot</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-color legend-range"></span>
+        <span>Current subarray or range (Merge / Quick)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Global controls section -->
+  <section id="global-controls">
+    <h2>Global Controls for Visualizations</h2>
+    <p class="info">
+      These settings control the <b>common array</b> used in all algorithm animations (Bubble, Selection, Insertion, Merge, Quick).
+      The "Try Your Own Array" section below is separate and uses its own custom input.
+    </p>
+    <div class="global-controls-row">
+      <label for="global-size">Size (5–15):</label>
+      <input id="global-size" class="global-slider" type="range" min="5" max="15" value="5">
+      <span id="global-size-value">5</span>
+
+      <button id="global-random" class="global-btn">🎲 Generate Random Array</button>
+      <button id="global-reset" class="global-btn secondary">↩ Reset to Default</button>
+    </div>
+    <p id="global-array-text" class="info" style="margin-top:8px;">
+      Current demo array: [5, 3, 8, 4, 2]
+    </p>
+  </section>
+
+  <!-- Bubble Sort -->
+  <section id="bubble">
+    <h2>Bubble Sort</h2>
+    <p class="info">
+      Bubble sort repeatedly compares <b>adjacent elements</b> and swaps them if they are in the wrong order.
+      After every pass, the largest element moves to the end of the array (it “bubbles up”).
+    </p>
+    <p class="complexity">
+      Time: O(n²) • Space: O(1) • Stable • In-place
+    </p>
+    <p class="example">
+      Example: [5, 3, 8, 4, 2] → compare neighbours and swap:<br>
+      [3, 5, 4, 2, 8] → [3, 4, 2, 5, 8] → [3, 4, 2, 5, 8] → [3, 2, 4, 5, 8] → [2, 3, 4, 5, 8]
+    </p>
+
+    <p class="subheading">Working:</p>
+    <p class="info">
+      We run two loops. The inner loop compares element <code>a[j]</code> and <code>a[j+1]</code>.
+      If the left element is greater, we swap them. With each outer loop pass, the largest unsorted
+      element reaches its correct position at the end. The process continues until the array becomes sorted.
+    </p>
+
+    <p class="subheading">Advantages:</p>
+    <ul class="adv-list">
+      <li>Very simple to understand and implement.</li>
+      <li>Good for teaching basic comparison-based sorting concepts.</li>
+      <li>Can be optimized to stop early if the array becomes sorted.</li>
+    </ul>
+
+    <p class="subheading">Disadvantages:</p>
+    <ul class="disadv-list">
+      <li>Very slow for large arrays (O(n²)).</li>
+      <li>Performs unnecessary comparisons even when partly sorted (without optimization).</li>
+      <li>Not used in real-world applications where performance matters.</li>
+    </ul>
+
+    <!-- Bubble Sort Animation -->
+    <p class="subheading">Animation:</p>
+    <div class="sort-visual" data-algo="bubble">
+      <div class="sort-visual-header">
+        <p class="sort-visual-text">
+          Click play to see Bubble Sort swapping <b>adjacent bars</b>.
+        </p>
+        <button class="play-btn">▶ Play Bubble Sort</button>
+      </div>
+      <div class="sort-controls">
+        <label class="speed-label">
+          Speed:
+          <select class="speed-select">
+            <option value="1500">Slow</option>
+            <option value="900" selected>Normal</option>
+            <option value="400">Fast</option>
+          </select>
+        </label>
+        <button class="pause-btn" disabled>⏸ Pause</button>
+        <button class="resume-btn" disabled>▶ Resume</button>
+      </div>
+      <div class="bars"></div>
+      <div class="status-text"></div>
+      <div class="metrics-text"></div>
+    </div>
+  </section>
+
+  <!-- Selection Sort -->
+  <section id="selection">
+    <h2>Selection Sort</h2>
+    <p class="info">
+      Selection sort divides the array into a <b>sorted part</b> and an <b>unsorted part</b>.
+      It repeatedly selects the <b>minimum element</b> from the unsorted part and places it at the beginning.
+    </p>
+    <p class="complexity">
+      Time: O(n²) • Space: O(1) • Not stable • In-place
+    </p>
+    <p class="example">
+      Example: [5, 3, 8, 4, 2]<br>
+      First pass: minimum is 2 → [2, 3, 8, 4, 5]<br>
+      Second pass: minimum in remaining part is 3 → [2, 3, 8, 4, 5]<br>
+      Continue until fully sorted.
+    </p>
+
+    <p class="subheading">Working:</p>
+    <p class="info">
+      In each iteration, we assume the first unsorted element is the minimum. We scan the rest of the unsorted
+      part to find the true minimum element and then swap it with the current position <code>i</code>.
+      After every pass, the sorted part at the beginning of the array grows by one element.
+    </p>
+
+    <p class="subheading">Advantages:</p>
+    <ul class="adv-list">
+      <li>Very easy to understand and implement.</li>
+      <li>Makes at most <b>n − 1 swaps</b>, which can be useful when write operations are costly.</li>
+      <li>Works well on small arrays where performance is not critical.</li>
+    </ul>
+
+    <p class="subheading">Disadvantages:</p>
+    <ul class="disadv-list">
+      <li>Time complexity is always O(n²), even if the array is almost sorted.</li>
+      <li>Not stable by default (equal elements can change their relative order).</li>
+      <li>Not suitable for large datasets in practice.</li>
+    </ul>
+
+    <!-- Selection Sort Animation -->
+    <p class="subheading">Animation:</p>
+    <div class="sort-visual" data-algo="selection">
+      <div class="sort-visual-header">
+        <p class="sort-visual-text">
+          Click play to see Selection Sort picking the <b>minimum bar</b> each pass.
+        </p>
+        <button class="play-btn">▶ Play Selection Sort</button>
+      </div>
+      <div class="sort-controls">
+        <label class="speed-label">
+          Speed:
+          <select class="speed-select">
+            <option value="1500">Slow</option>
+            <option value="900" selected>Normal</option>
+            <option value="400">Fast</option>
+          </select>
+        </label>
+        <button class="pause-btn" disabled>⏸ Pause</button>
+        <button class="resume-btn" disabled>▶ Resume</button>
+      </div>
+      <div class="bars"></div>
+      <div class="status-text"></div>
+      <div class="metrics-text"></div>
+    </div>
+  </section>
+
+  <!-- Insertion Sort -->
+  <section id="insertion">
+    <h2>Insertion Sort</h2>
+    <p class="info">
+      Insertion sort builds the sorted array <b>one element at a time</b>.
+      Each new element is inserted into its correct position among the already sorted elements on the left side.
+    </p>
+    <p class="complexity">
+      Time: O(n²) • Space: O(1) • Stable • In-place
+    </p>
+    <p class="example">
+      Example: [5, 3, 8, 4, 2]<br>
+      Take 3 and insert before 5 → [3, 5, 8, 4, 2]<br>
+      Take 8 (already in correct place) → [3, 5, 8, 4, 2]<br>
+      Take 4 and insert between 3 and 5 → [3, 4, 5, 8, 2] … and so on.
+    </p>
+
+    <p class="subheading">Working:</p>
+    <p class="info">
+      We treat the first element as a sorted subarray. For each new element (called <b>key</b>),
+      we compare it with elements on the left and keep shifting larger elements one position to the right.
+      When we find the correct place, we insert the key. This is similar to sorting a hand of playing cards.
+    </p>
+
+    <p class="subheading">Advantages:</p>
+    <ul class="adv-list">
+      <li>Very efficient for small arrays and nearly sorted data.</li>
+      <li>Stable and in-place (no extra memory required).</li>
+      <li>Simple to implement and works well in practice for small n.</li>
+    </ul>
+
+    <p class="subheading">Disadvantages:</p>
+    <ul class="disadv-list">
+      <li>Still O(n²) in the average and worst case.</li>
+      <li>Not suitable for very large datasets.</li>
+      <li>Performance heavily depends on the initial order of elements.</li>
+    </ul>
+
+    <!-- Insertion Sort Animation -->
+    <p class="subheading">Animation:</p>
+    <div class="sort-visual" data-algo="insertion">
+      <div class="sort-visual-header">
+        <p class="sort-visual-text">
+          Click play to see Insertion Sort <b>inserting a key bar</b> into the left sorted part.
+        </p>
+        <button class="play-btn">▶ Play Insertion Sort</button>
+      </div>
+      <div class="sort-controls">
+        <label class="speed-label">
+          Speed:
+          <select class="speed-select">
+            <option value="1500">Slow</option>
+            <option value="900" selected>Normal</option>
+            <option value="400">Fast</option>
+          </select>
+        </label>
+        <button class="pause-btn" disabled>⏸ Pause</button>
+        <button class="resume-btn" disabled>▶ Resume</button>
+      </div>
+      <div class="bars"></div>
+      <div class="status-text"></div>
+      <div class="metrics-text"></div>
+    </div>
+  </section>
+
+  <!-- Merge Sort -->
+  <section id="merge">
+    <h2>Merge Sort</h2>
+    <p class="info">
+      Merge sort uses <b>divide and conquer</b>. It splits the array into two halves, recursively sorts each half,
+      and then <b>merges</b> the two sorted halves to produce one sorted array.
+    </p>
+    <p class="complexity">
+      Time: O(n log n) • Space: O(n) • Stable
+    </p>
+    <p class="example">
+      Example: [5, 3, 8, 4, 2]<br>
+      Split → [5, 3, 8] and [4, 2] → split further into single elements → merge back in sorted order
+      until we get [2, 3, 4, 5, 8].
+    </p>
+
+    <p class="subheading">Working:</p>
+    <p class="info">
+      The array is repeatedly divided into two halves until each subarray has only one element.
+      Then, during the merge step, two sorted subarrays are combined into one sorted array by repeatedly
+      picking the smaller of the two front elements. This gives a globally sorted result.
+    </p>
+
+    <p class="subheading">Advantages:</p>
+    <ul class="adv-list">
+      <li>Guaranteed O(n log n) time in all cases (best, average, worst).</li>
+      <li>Stable sorting algorithm, useful when the order of equal elements matters.</li>
+      <li>Works very well on linked lists and external sorting (large files).</li>
+    </ul>
+
+    <p class="subheading">Disadvantages:</p>
+    <ul class="disadv-list">
+      <li>Requires extra memory of O(n) for merging.</li>
+      <li>More complex to implement compared to simple O(n²) sorts.</li>
+      <li>Not always ideal for very small arrays due to overhead.</li>
+    </ul>
+
+    <!-- Merge Sort Animation -->
+    <p class="subheading">Animation:</p>
+    <div class="sort-visual" data-algo="merge">
+      <div class="sort-visual-header">
+        <p class="sort-visual-text">
+          Click play to see Merge Sort splitting and <b>merging ranges</b>.
+        </p>
+        <button class="play-btn">▶ Play Merge Sort</button>
+      </div>
+      <div class="sort-controls">
+        <label class="speed-label">
+          Speed:
+          <select class="speed-select">
+            <option value="1500">Slow</option>
+            <option value="900" selected>Normal</option>
+            <option value="400">Fast</option>
+          </select>
+        </label>
+        <button class="pause-btn" disabled>⏸ Pause</button>
+        <button class="resume-btn" disabled>▶ Resume</button>
+      </div>
+      <div class="bars"></div>
+      <div class="status-text"></div>
+      <div class="metrics-text"></div>
+    </div>
+  </section>
+
+  <!-- Quick Sort -->
+  <section id="quick">
+    <h2>Quick Sort</h2>
+    <p class="info">
+      Quick sort also uses <b>divide and conquer</b>. It chooses a <b>pivot element</b>, partitions the array into
+      elements smaller than pivot (left) and greater than pivot (right), and then recursively sorts the two parts.
+    </p>
+    <p class="complexity">
+      Average Time: O(n log n) • Worst Time: O(n²) • Space: O(log n) (recursive)
+    </p>
+    <p class="example">
+      Example: [5, 3, 8, 4, 2]<br>
+      Choose pivot 4 → rearrange to [3, 2, 4, 5, 8].<br>
+      Then quick sort left part [3, 2] and right part [5, 8].
+    </p>
+
+    <p class="subheading">Working:</p>
+    <p class="info">
+      A pivot element is selected (commonly first, last or middle element). All elements smaller than pivot
+      are moved to its left and all greater elements to its right (partitioning). After partitioning,
+      the pivot is in its final sorted position. The same process is then applied recursively on left and right subarrays.
+    </p>
+
+    <p class="subheading">Advantages:</p>
+    <ul class="adv-list">
+      <li>Very fast in practice for large arrays (average O(n log n)).</li>
+      <li>In-place algorithm (needs only O(log n) extra space for recursion).</li>
+      <li>Widely used in real libraries due to good cache performance.</li>
+    </ul>
+
+    <p class="subheading">Disadvantages:</p>
+    <ul class="disadv-list">
+      <li>Worst-case time complexity is O(n²) if pivot is badly chosen.</li>
+      <li>Not stable in its basic form.</li>
+      <li>Recursive calls can cause stack overflow for very deep recursion (if not optimized).</li>
+    </ul>
+
+    <!-- Quick Sort Animation -->
+    <p class="subheading">Animation:</p>
+    <div class="sort-visual" data-algo="quick">
+      <div class="sort-visual-header">
+        <p class="sort-visual-text">
+          Click play to see Quick Sort partitioning around a <b>pivot bar</b>.
+        </p>
+        <button class="play-btn">▶ Play Quick Sort</button>
+      </div>
+      <div class="sort-controls">
+        <label class="speed-label">
+          Speed:
+          <select class="speed-select">
+            <option value="1500">Slow</option>
+            <option value="900" selected>Normal</option>
+            <option value="400">Fast</option>
+          </select>
+        </label>
+        <button class="pause-btn" disabled>⏸ Pause</button>
+        <button class="resume-btn" disabled>▶ Resume</button>
+      </div>
+      <div class="bars"></div>
+      <div class="status-text"></div>
+      <div class="metrics-text"></div>
+    </div>
+  </section>
+
+  <!-- Time Complexity Chart -->
+  <section id="complexity-chart">
+    <h2> Time Complexity Comparison</h2>
+
+    <p class="info">
+      The following table compares the time and space complexities of all the sorting algorithms included in this project.
+    </p>
+
+    <table>
+      <tr>
+        <th>Algorithm</th>
+        <th>Best Case</th>
+        <th>Average Case</th>
+        <th>Worst Case</th>
+        <th>Space Complexity</th>
+      </tr>
+      <tr>
+        <td>Bubble Sort</td>
+        <td>O(n)</td>
+        <td>O(n²)</td>
+        <td>O(n²)</td>
+        <td>O(1)</td>
+      </tr>
+      <tr>
+        <td>Selection Sort</td>
+        <td>O(n²)</td>
+        <td>O(n²)</td>
+        <td>O(n²)</td>
+        <td>O(1)</td>
+      </tr>
+      <tr>
+        <td>Insertion Sort</td>
+        <td>O(n)</td>
+        <td>O(n²)</td>
+        <td>O(n²)</td>
+        <td>O(1)</td>
+      </tr>
+      <tr>
+        <td>Merge Sort</td>
+        <td>O(n log n)</td>
+        <td>O(n log n)</td>
+        <td>O(n log n)</td>
+        <td>O(n)</td>
+      </tr>
+      <tr>
+        <td>Quick Sort</td>
+        <td>O(n log n)</td>
+        <td>O(n log n)</td>
+        <td>O(n²)</td>
+        <td>O(log n)</td>
+      </tr>
+    </table>
+
+    <p class="note">
+      ✔ Merge Sort and Quick Sort are efficient for large datasets.<br>
+      ✔ Bubble, Selection & Insertion Sort are simpler but take more time for large inputs.
+    </p>
+  </section>
+
+  <!-- Try Yourself -->
+  <section id="try-yourself">
+    <h2>Try Your Own Array</h2>
+    <p class="info">
+      Enter your own array values and see them get sorted step-by-step using any algorithm of your choice.
+    </p>
+
+    <div class="try-controls">
+      <label for="custom-array">Array:</label>
+      <input
+        id="custom-array"
+        class="try-input"
+        type="text"
+        placeholder="e.g. 5, 3, 8, 4, 2"
+      />
+
+      <label for="custom-algo">Algorithm:</label>
+      <select id="custom-algo" class="try-select">
+        <option value="bubble">Bubble Sort</option>
+        <option value="selection">Selection Sort</option>
+        <option value="insertion">Insertion Sort</option>
+        <option value="merge">Merge Sort</option>
+        <option value="quick">Quick Sort</option>
+      </select>
+
+      <button id="custom-play" class="try-play-btn">
+        ▶ Play on My Array
+      </button>
+    </div>
+
+    <p class="try-note">
+      Tip: You can separate numbers with commas or spaces. Leave it empty to use the default array [5, 3, 8, 4, 2].
+    </p>
+
+    <div class="sort-visual" style="margin-top: 12px;">
+      <div class="sort-controls">
+        <label class="speed-label">
+          Speed:
+          <select class="speed-select" id="custom-speed">
+            <option value="1500">Slow</option>
+            <option value="900" selected>Normal</option>
+            <option value="400">Fast</option>
+          </select>
+        </label>
+        <button class="pause-btn" id="custom-pause" disabled>⏸ Pause</button>
+        <button class="resume-btn" id="custom-resume" disabled>▶ Resume</button>
+      </div>
+      <div class="bars" id="custom-bars"></div>
+      <div class="status-text" id="custom-status"></div>
+      <div class="metrics-text" id="custom-metrics"></div>
+    </div>
+  </section>
+
+  <!-- Request another algorithm -->
+  <section id="request-algo">
+    <h2>Want Another Algorithm?</h2>
+    <p class="info">
+      If you want me to add any other algorithm 
+      you can send your request using this form.
+    </p>
+    <a
+      href="https://docs.google.com/forms/d/e/1FAIpQLSef9Zs9inCId7UE-1cGQ54vjQHs6Ilaarp6N8RCmHEE3KdCcw/viewform?usp=header"
+      target="_blank"
+      class="request-btn"
+    >
+      📋 Request a New Algorithm
+    </a>
+  </section>
+    <!-- Feedback Section -->
+  <section id="feedback">
+    <h2>Feedback on This Project</h2>
+    <p class="info">
+      Your feedback helps me improve this sorting visualization project.
+      You can share what you liked, what was confusing, or any new ideas you want to see here.
+    </p>
+    <p class="info">
+      Please click the button below to open a short feedback form.
+    </p>
+    <a
+      href="https://docs.google.com/forms/d/e/1FAIpQLSc2xEF7jgrTShLqkTFb9_WwZB6OcfTo8iMdwIzzj80zinKOgQ/viewform?usp=publish-editor"
+      target="_blank"
+      class="feedback-btn"
+    >
+      📝 Give Feedback
+    </a>
+  </section>
+
+
+</main>
+
+<footer>
+  <div class="footer-wrap">
+    <span class="made">Made with ❤️ by Vivek</span>
+
+    <a href="https://www.buymeacoffee.com/yourname" target="_blank" class="coffee-footer">
+      ☕ Buy Me a Coffee
+    </a>
+  </div>
+  <div class="contact-row">
+    <a href="https://wa.me/918750553048" target="_blank">
+      For any issues contact : +91 87505 53048
+    </a>
+  </div>
+</footer>
+
+<!-- ===== Sorting Animation Script (Vanilla JS) ===== -->
+<script>
+  // Default base array
+  const DEFAULT_ARRAY = [5, 3, 8, 4, 2];
+  let demoArray = DEFAULT_ARRAY.slice(); // used in all main visualizations
+
+  // Utility: create bar elements inside a given bars container
+  function renderBars(container, values, activeIndices = [], range = null) {
+    container.innerHTML = "";
+    const maxVal = Math.max(...values);
+
+    values.forEach((val, idx) => {
+      const bar = document.createElement("div");
+      bar.className = "bar";
+
+      // Height proportional to value
+      const heightPercent = (val / maxVal) * 100;
+      bar.style.height = (heightPercent * 0.9 + 10) + "%";
+
+      // Active (being compared / pivot) bars
+      if (activeIndices.includes(idx)) {
+        bar.classList.add("active");
+      }
+
+      // Range highlight for merge/quick subarray
+      if (range && idx >= range[0] && idx <= range[1]) {
+        bar.classList.add("range");
+      }
+
+      const label = document.createElement("span");
+      label.textContent = val;
+      bar.appendChild(label);
+      container.appendChild(bar);
+    });
+  }
+
+  // ========= Algorithms – step generators with comparisons/swaps =========
+
+  // Bubble Sort: record steps
+  function getBubbleSteps(arr) {
+    const a = arr.slice();
+    const steps = [];
+    const n = a.length;
+    let comparisons = 0;
+    let swaps = 0;
+
+    for (let i = 0; i < n; i++) {
+      for (let j = 0; j < n - 1 - i; j++) {
+        comparisons++;
+        steps.push({
+          array: a.slice(),
+          active: [j, j + 1],
+          range: null,
+          text: "Pass " + (i + 1) + ": comparing " + a[j] + " and " + a[j + 1],
+          comparisons,
+          swaps
+        });
+        if (a[j] > a[j + 1]) {
+          const temp = a[j];
+          a[j] = a[j + 1];
+          a[j + 1] = temp;
+          swaps++;
+          steps.push({
+            array: a.slice(),
+            active: [j, j + 1],
+            range: null,
+            text: "Swapped " + a[j] + " and " + a[j + 1],
+            comparisons,
+            swaps
+          });
+        }
+      }
+    }
+
+    steps.push({
+      array: a.slice(),
+      active: [],
+      range: null,
+      text: "Array fully sorted!",
+      comparisons,
+      swaps
+    });
+
+    return steps;
+  }
+
+  // Selection Sort: record steps
+  function getSelectionSteps(arr) {
+    const a = arr.slice();
+    const steps = [];
+    const n = a.length;
+    let comparisons = 0;
+    let swaps = 0;
+
+    for (let i = 0; i < n - 1; i++) {
+      let minIdx = i;
+      steps.push({
+        array: a.slice(),
+        active: [i],
+        range: [i, n - 1],
+        text: "Start pass " + (i + 1) + ", assume index " + i + " is minimum",
+        comparisons,
+        swaps
+      });
+
+      for (let j = i + 1; j < n; j++) {
+        comparisons++;
+        steps.push({
+          array: a.slice(),
+          active: [minIdx, j],
+          range: [i, n - 1],
+          text: "Compare current minimum " + a[minIdx] + " with " + a[j],
+          comparisons,
+          swaps
+        });
+        if (a[j] < a[minIdx]) {
+          minIdx = j;
+          steps.push({
+            array: a.slice(),
+            active: [minIdx],
+            range: [i, n - 1],
+            text: "New minimum found: " + a[minIdx],
+            comparisons,
+            swaps
+          });
+        }
+      }
+
+      if (minIdx !== i) {
+        const temp = a[i];
+        a[i] = a[minIdx];
+        a[minIdx] = temp;
+        swaps++;
+        steps.push({
+          array: a.slice(),
+          active: [i, minIdx],
+          range: [i, n - 1],
+          text: "Swapped minimum into position " + i,
+          comparisons,
+          swaps
+        });
+      }
+    }
+
+    steps.push({
+      array: a.slice(),
+      active: [],
+      range: null,
+      text: "Array fully sorted!",
+      comparisons,
+      swaps
+    });
+
+    return steps;
+  }
+
+  // Insertion Sort: record steps
+  function getInsertionSteps(arr) {
+    const a = arr.slice();
+    const steps = [];
+    const n = a.length;
+    let comparisons = 0;
+    let swaps = 0; // counting shifts as swaps/moves
+
+    for (let i = 1; i < n; i++) {
+      let key = a[i];
+      let j = i - 1;
+
+      steps.push({
+        array: a.slice(),
+        active: [i],
+        range: [0, i],
+        text: "Key = " + key + " (insert into left sorted part)",
+        comparisons,
+        swaps
+      });
+
+      while (j >= 0) {
+        comparisons++;
+        if (a[j] > key) {
+          a[j + 1] = a[j];
+          swaps++;
+          steps.push({
+            array: a.slice(),
+            active: [j, j + 1],
+            range: [0, i],
+            text: "Shift " + a[j] + " to the right",
+            comparisons,
+            swaps
+          });
+          j--;
+        } else {
+          break;
+        }
+      }
+      a[j + 1] = key;
+      swaps++;
+      steps.push({
+        array: a.slice(),
+        active: [j + 1],
+        range: [0, i],
+        text: "Placed key " + key + " at correct position",
+        comparisons,
+        swaps
+      });
+    }
+
+    steps.push({
+      array: a.slice(),
+      active: [],
+      range: null,
+      text: "Array fully sorted!",
+      comparisons,
+      swaps
+    });
+
+    return steps;
+  }
+
+  // Merge Sort: record steps
+  function getMergeSteps(arr) {
+    const a = arr.slice();
+    const steps = [];
+    const n = a.length;
+    let comparisons = 0;
+    let swaps = 0; // treat writes as non-swaps here
+
+    function merge(l, m, r) {
+      const left = a.slice(l, m + 1);
+      const right = a.slice(m + 1, r + 1);
+      let i = 0, j = 0, k = l;
+
+      while (i < left.length && j < right.length) {
+        comparisons++;
+        steps.push({
+          array: a.slice(),
+          active: [l + i, m + 1 + j],
+          range: [l, r],
+          text: "Compare " + left[i] + " and " + right[j],
+          comparisons,
+          swaps
+        });
+
+        if (left[i] <= right[j]) {
+          a[k] = left[i];
+          steps.push({
+            array: a.slice(),
+            active: [k],
+            range: [l, r],
+            text: "Place " + left[i] + " at index " + k,
+            comparisons,
+            swaps
+          });
+          i++;
+        } else {
+          a[k] = right[j];
+          steps.push({
+            array: a.slice(),
+            active: [k],
+            range: [l, r],
+            text: "Place " + right[j] + " at index " + k,
+            comparisons,
+            swaps
+          });
+          j++;
+        }
+        k++;
+      }
+
+      while (i < left.length) {
+        a[k] = left[i];
+        steps.push({
+          array: a.slice(),
+          active: [k],
+          range: [l, r],
+          text: "Copy remaining " + left[i] + " to index " + k,
+          comparisons,
+          swaps
+        });
+        i++;
+        k++;
+      }
+
+      while (j < right.length) {
+        a[k] = right[j];
+        steps.push({
+          array: a.slice(),
+          active: [k],
+          range: [l, r],
+          text: "Copy remaining " + right[j] + " to index " + k,
+          comparisons,
+          swaps
+        });
+        j++;
+        k++;
+      }
+    }
+
+    function mergeSort(l, r) {
+      if (l >= r) return;
+      const m = Math.floor((l + r) / 2);
+
+      steps.push({
+        array: a.slice(),
+        active: [],
+        range: [l, r],
+        text: "Divide range [" + l + ", " + r + "] into [" + l + ", " + m + "] and [" + (m + 1) + ", " + r + "]",
+        comparisons,
+        swaps
+      });
+
+      mergeSort(l, m);
+      mergeSort(m + 1, r);
+      merge(l, m, r);
+
+      steps.push({
+        array: a.slice(),
+        active: [],
+        range: [l, r],
+        text: "Merged range [" + l + ", " + r + "]",
+        comparisons,
+        swaps
+      });
+    }
+
+    mergeSort(0, n - 1);
+
+    steps.push({
+      array: a.slice(),
+      active: [],
+      range: null,
+      text: "Array fully sorted!",
+      comparisons,
+      swaps
+    });
+
+    return steps;
+  }
+
+  // Quick Sort: record steps
+  function getQuickSteps(arr) {
+    const a = arr.slice();
+    const steps = [];
+    const n = a.length;
+    let comparisons = 0;
+    let swaps = 0;
+
+    function partition(l, r) {
+      const pivot = a[r];
+      let i = l - 1;
+
+      steps.push({
+        array: a.slice(),
+        active: [r],
+        range: [l, r],
+        text: "Choose pivot = " + pivot + " at index " + r,
+        comparisons,
+        swaps
+      });
+
+      for (let j = l; j < r; j++) {
+        comparisons++;
+        steps.push({
+          array: a.slice(),
+          active: [j, r],
+          range: [l, r],
+          text: "Compare " + a[j] + " with pivot " + pivot,
+          comparisons,
+          swaps
+        });
+        if (a[j] < pivot) {
+          i++;
+          const temp = a[i];
+          a[i] = a[j];
+          a[j] = temp;
+          swaps++;
+          steps.push({
+            array: a.slice(),
+            active: [i, j],
+            range: [l, r],
+            text: "Swap " + a[i] + " with " + a[j],
+            comparisons,
+            swaps
+          });
+        }
+      }
+
+      const temp = a[i + 1];
+      a[i + 1] = a[r];
+      a[r] = temp;
+      swaps++;
+      steps.push({
+        array: a.slice(),
+        active: [i + 1],
+        range: [l, r],
+        text: "Place pivot at its correct position " + (i + 1),
+        comparisons,
+        swaps
+      });
+
+      return i + 1;
+    }
+
+    function quickSort(l, r) {
+      if (l >= r) return;
+      steps.push({
+        array: a.slice(),
+        active: [],
+        range: [l, r],
+        text: "Quick sort range [" + l + ", " + r + "]",
+        comparisons,
+        swaps
+      });
+      const p = partition(l, r);
+      quickSort(l, p - 1);
+      quickSort(p + 1, r);
+    }
+
+    quickSort(0, n - 1);
+
+    steps.push({
+      array: a.slice(),
+      active: [],
+      range: null,
+      text: "Array fully sorted!",
+      comparisons,
+      swaps
+    });
+
+    return steps;
+  }
+
+  // ==== Theme toggle ====
+  function setupThemeToggle() {
+    const btn = document.getElementById("theme-toggle");
+    if (!btn) return;
+
+    // Optional: remember theme
+    const saved = localStorage.getItem("sort-theme");
+    if (saved === "dark") {
+      document.body.classList.add("dark");
+      btn.textContent = "🌙 Dark Mode";
+    }
+
+    btn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      btn.textContent = isDark ? "🌙 Dark Mode" : "🌞 Light Mode";
+      localStorage.setItem("sort-theme", isDark ? "dark" : "light");
+    });
+  }
+
+  // ===== Global controls for demo array =====
+  function setupGlobalControls() {
+    const sizeSlider = document.getElementById("global-size");
+    const sizeValue = document.getElementById("global-size-value");
+    const randomBtn = document.getElementById("global-random");
+    const resetBtn = document.getElementById("global-reset");
+    const arrayText = document.getElementById("global-array-text");
+
+    function updateArrayText() {
+      arrayText.textContent = "Current demo array: [" + demoArray.join(", ") + "]";
+    }
+
+    sizeSlider.addEventListener("input", () => {
+      sizeValue.textContent = sizeSlider.value;
+    });
+
+    randomBtn.addEventListener("click", () => {
+      const size = Number(sizeSlider.value) || 5;
+      demoArray = [];
+      for (let i = 0; i < size; i++) {
+        demoArray.push(Math.floor(Math.random() * 50) + 1); // 1..50
+      }
+      updateArrayText();
+      // re-render bars for each visual initial state
+      document.querySelectorAll(".sort-visual[data-algo]").forEach(visual => {
+        const bars = visual.querySelector(".bars");
+        const status = visual.querySelector(".status-text");
+        const metrics = visual.querySelector(".metrics-text");
+        renderBars(bars, demoArray);
+        status.textContent = "Initial array: " + demoArray.join(", ");
+        if (metrics) {
+          metrics.textContent = "Algorithm: " +
+            getAlgoDisplayName(visual.getAttribute("data-algo")) +
+            " • Step 0 / 0 | Comparisons: 0 | Swaps: 0";
+        }
+      });
+    });
+
+    resetBtn.addEventListener("click", () => {
+      demoArray = DEFAULT_ARRAY.slice();
+      sizeSlider.value = DEFAULT_ARRAY.length;
+      sizeValue.textContent = DEFAULT_ARRAY.length;
+      updateArrayText();
+      document.querySelectorAll(".sort-visual[data-algo]").forEach(visual => {
+        const bars = visual.querySelector(".bars");
+        const status = visual.querySelector(".status-text");
+        const metrics = visual.querySelector(".metrics-text");
+        renderBars(bars, demoArray);
+        status.textContent = "Initial array: " + demoArray.join(", ");
+        if (metrics) {
+          metrics.textContent = "Algorithm: " +
+            getAlgoDisplayName(visual.getAttribute("data-algo")) +
+            " • Step 0 / 0 | Comparisons: 0 | Swaps: 0";
+        }
+      });
+    });
+
+    updateArrayText();
+  }
+
+  function getAlgoDisplayName(algo) {
+    switch (algo) {
+      case "bubble": return "Bubble Sort";
+      case "selection": return "Selection Sort";
+      case "insertion": return "Insertion Sort";
+      case "merge": return "Merge Sort";
+      case "quick": return "Quick Sort";
+      default: return "Algorithm";
+    }
+  }
+
+  // Main function to hook animations to DOM (with speed + pause + metrics)
+  function setupSortingVisuals() {
+    const visuals = document.querySelectorAll(".sort-visual[data-algo]");
+
+    visuals.forEach(visual => {
+      const algo = visual.getAttribute("data-algo");
+      const algoName = getAlgoDisplayName(algo);
+      const barsContainer = visual.querySelector(".bars");
+      const btn = visual.querySelector(".play-btn");
+      const status = visual.querySelector(".status-text");
+      const speedSelect = visual.querySelector(".speed-select");
+      const pauseBtn = visual.querySelector(".pause-btn");
+      const resumeBtn = visual.querySelector(".resume-btn");
+      const metrics = visual.querySelector(".metrics-text");
+
+      // Initial static bars
+      renderBars(barsContainer, demoArray);
+      status.textContent = "Initial array: " + demoArray.join(", ");
+      if (metrics) {
+        metrics.textContent = "Algorithm: " + algoName + " • Step 0 / 0 | Comparisons: 0 | Swaps: 0";
+      }
+
+      let running = false;
+      let paused = false;
+      let timeoutId = null;
+      let steps = [];
+      let stepIndex = 0;
+
+      function runSteps() {
+        if (paused) return;
+
+        if (stepIndex >= steps.length) {
+          running = false;
+          paused = false;
+          if (timeoutId) {
+            clearTimeout(timeoutId);
+            timeoutId = null;
+          }
+          if (btn) btn.disabled = false;
+          if (pauseBtn) pauseBtn.disabled = true;
+          if (resumeBtn) resumeBtn.disabled = true;
+          return;
+        }
+
+        const step = steps[stepIndex];
+        renderBars(barsContainer, step.array, step.active || [], step.range || null);
+        status.textContent = step.text || "";
+
+        if (metrics) {
+          const stepNum = stepIndex + 1;
+          metrics.textContent =
+            "Algorithm: " + algoName +
+            " • Step " + stepNum + " / " + steps.length +
+            " | Comparisons: " + (step.comparisons || 0) +
+            " | Swaps/Shifts: " + (step.swaps || 0);
+        }
+
+        stepIndex++;
+
+        const delay = Number(speedSelect && speedSelect.value) || 900;
+        timeoutId = setTimeout(runSteps, delay);
+      }
+
+      if (btn) {
+        btn.addEventListener("click", function () {
+          if (running) return;
+
+          if (timeoutId) {
+            clearTimeout(timeoutId);
+            timeoutId = null;
+          }
+
+          if (algo === "bubble") {
+            steps = getBubbleSteps(demoArray);
+          } else if (algo === "selection") {
+            steps = getSelectionSteps(demoArray);
+          } else if (algo === "insertion") {
+            steps = getInsertionSteps(demoArray);
+          } else if (algo === "merge") {
+            steps = getMergeSteps(demoArray);
+          } else if (algo === "quick") {
+            steps = getQuickSteps(demoArray);
+          } else {
+            steps = [];
+          }
+
+          if (!steps || !steps.length) return;
+
+          stepIndex = 0;
+          running = true;
+          paused = false;
+          btn.disabled = true;
+          if (pauseBtn) pauseBtn.disabled = false;
+          if (resumeBtn) resumeBtn.disabled = true;
+
+          runSteps();
+        });
+      }
+
+      if (pauseBtn) {
+        pauseBtn.addEventListener("click", function () {
+          if (!running || paused) return;
+          paused = true;
+          if (timeoutId) {
+            clearTimeout(timeoutId);
+            timeoutId = null;
+          }
+          pauseBtn.disabled = true;
+          if (resumeBtn) resumeBtn.disabled = false;
+        });
+      }
+
+      if (resumeBtn) {
+        resumeBtn.addEventListener("click", function () {
+          if (!running || !paused) return;
+          paused = false;
+          resumeBtn.disabled = true;
+          if (pauseBtn) pauseBtn.disabled = false;
+          runSteps();
+        });
+      }
+    });
+  }
+
+  // Setup for "Try Your Own Array" (with speed + pause + metrics)
+  function setupTryYourOwnArray() {
+    const input = document.getElementById("custom-array");
+    const select = document.getElementById("custom-algo");
+    const btn = document.getElementById("custom-play");
+    const bars = document.getElementById("custom-bars");
+    const status = document.getElementById("custom-status");
+    const speedSelect = document.getElementById("custom-speed");
+    const pauseBtn = document.getElementById("custom-pause");
+    const resumeBtn = document.getElementById("custom-resume");
+    const metrics = document.getElementById("custom-metrics");
+
+    if (!input || !select || !btn || !bars || !status) return;
+
+    // Show default array initially
+    renderBars(bars, DEFAULT_ARRAY);
+    status.textContent = "Default array: " + DEFAULT_ARRAY.join(", ");
+    if (metrics) {
+      metrics.textContent =
+        "Custom mode • Step 0 / 0 | Comparisons: 0 | Swaps/Shifts: 0";
+    }
+
+    let running = false;
+    let paused = false;
+    let timeoutId = null;
+    let steps = [];
+    let stepIndex = 0;
+
+    function runCustomSteps() {
+      if (paused) return;
+
+      if (stepIndex >= steps.length) {
+        running = false;
+        paused = false;
+        if (timeoutId) {
+          clearTimeout(timeoutId);
+          timeoutId = null;
+        }
+        btn.dataset.running = "false";
+        btn.disabled = false;
+        if (pauseBtn) pauseBtn.disabled = true;
+        if (resumeBtn) resumeBtn.disabled = true;
+        return;
+      }
+
+      const step = steps[stepIndex];
+      renderBars(bars, step.array, step.active || [], step.range || null);
+      status.textContent = step.text || "";
+
+      if (metrics) {
+        const stepNum = stepIndex + 1;
+        metrics.textContent =
+          "Custom " + getAlgoDisplayName(select.value) +
+          " • Step " + stepNum + " / " + steps.length +
+          " | Comparisons: " + (step.comparisons || 0) +
+          " | Swaps/Shifts: " + (step.swaps || 0);
+      }
+
+      stepIndex++;
+
+      const delay = Number(speedSelect && speedSelect.value) || 900;
+      timeoutId = setTimeout(runCustomSteps, delay);
+    }
+
+    if (btn) {
+      btn.addEventListener("click", function () {
+        if (running && !paused) return;
+
+        if (timeoutId) {
+          clearTimeout(timeoutId);
+          timeoutId = null;
+        }
+
+        let text = input.value.trim();
+        let arr;
+
+        if (text === "") {
+          arr = DEFAULT_ARRAY.slice();
+        } else {
+          arr = text
+            .split(/[\s,]+/)
+            .map(Number)
+            .filter(v => !Number.isNaN(v));
+        }
+
+        if (!arr.length || arr.length < 2) {
+          status.textContent = "Please enter at least two valid numbers (e.g. 5 3 8 4 2).";
+          bars.innerHTML = "";
+          if (metrics) {
+            metrics.textContent =
+              "Custom mode • Step 0 / 0 | Comparisons: 0 | Swaps/Shifts: 0";
+          }
+          return;
+        }
+
+        let algo = select.value;
+
+        if (algo === "bubble") {
+          steps = getBubbleSteps(arr);
+        } else if (algo === "selection") {
+          steps = getSelectionSteps(arr);
+        } else if (algo === "insertion") {
+          steps = getInsertionSteps(arr);
+        } else if (algo === "merge") {
+          steps = getMergeSteps(arr);
+        } else if (algo === "quick") {
+          steps = getQuickSteps(arr);
+        } else {
+          status.textContent = "Unknown algorithm selected.";
+          return;
+        }
+
+        if (!steps || !steps.length) {
+          status.textContent = "Could not generate steps.";
+          return;
+        }
+
+        stepIndex = 0;
+        running = true;
+        paused = false;
+        btn.dataset.running = "true";
+        btn.disabled = true;
+        if (pauseBtn) pauseBtn.disabled = false;
+        if (resumeBtn) resumeBtn.disabled = true;
+
+        runCustomSteps();
+      });
+    }
+
+    if (pauseBtn) {
+      pauseBtn.addEventListener("click", function () {
+        if (!running || paused) return;
+        paused = true;
+        if (timeoutId) {
+          clearTimeout(timeoutId);
+          timeoutId = null;
+        }
+        pauseBtn.disabled = true;
+        if (resumeBtn) resumeBtn.disabled = false;
+      });
+    }
+
+    if (resumeBtn) {
+      resumeBtn.addEventListener("click", function () {
+        if (!running || !paused) return;
+        paused = false;
+        resumeBtn.disabled = true;
+        if (pauseBtn) pauseBtn.disabled = false;
+        runCustomSteps();
+      });
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    setupThemeToggle();
+    setupGlobalControls();
+    setupSortingVisuals();
+    setupTryYourOwnArray();
+  });
+</script>
+
+</body>
+</html>
